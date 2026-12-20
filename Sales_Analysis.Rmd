@@ -1,0 +1,181 @@
+
+---
+title: "Retail Sales Analysis Using R"
+author: "Tewelde Berhe"
+date: "December 20, 2026"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    highlight: tango
+    number_sections: true
+---
+
+# AI Assistance Declaration
+
+I used ChatGPT for documentation drafting, Markdown
+formatting and R programming guidance. Prompts used
+are recorded in the AI appendix. I verified outputs
+using Google Sheets and RStudio. All final calculations
+are done by myself. I am responsible for the accuracy
+and originality of this work.
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE)
+```
+
+# Purpose
+
+This document explains the `sales_summary.R` script,
+which performs descriptive statistical analysis
+on a synthetic retail sales dataset using base R.
+
+## Inputs
+
+The input file is `sales.csv`, containing five
+observations and two variables.
+
+| Variable | Data Type | Description |
+|---|---|---|
+| Product | Character | Retail product name |
+| Units | Integer | Number of units sold |
+
+## Dataset
+
+| Product | Units |
+|---|---:|
+| Notebook | 12 |
+| Pen | 20 |
+| Folder | 8 |
+| Marker | 15 |
+| Stapler | 5 |
+
+The dataset is synthetic and contains no personal
+or confidential information.
+
+# Data Processing
+
+## File Verification
+
+Check that the required project files are available.
+
+```{r check-files}
+file.exists("sales.csv")
+file.exists("sales_summary.R")
+```
+
+Both checks should return `TRUE`.
+
+## Data Import
+
+The `read.csv()` function imports the CSV file
+into an R data frame.
+
+```{r import-example, eval=FALSE}
+sales <- read.csv("sales.csv")
+```
+
+## Data Inspection
+
+The following functions examine the imported dataset.
+
+- `head()`: Displays the first observations.
+- `dim()`: Returns the number of rows and columns.
+- `str()`: Displays the dataset structure.
+
+```{r inspection-example, eval=FALSE}
+head(sales)
+dim(sales)
+str(sales)
+```
+
+## Descriptive Statistics
+
+The script uses base R functions to calculate
+descriptive statistics.
+
+| Function | Purpose |
+|---|---|
+| `sum()` | Calculates the total |
+| `mean()` | Calculates the average |
+| `min()` | Identifies the minimum value |
+| `max()` | Identifies the maximum value |
+| `sum(!is.na(sales$Units))` | Counts non-missing values |
+| `length()` | Counts all vector elements |
+
+```{r statistics-example, eval=FALSE}
+sum(sales$Units)
+mean(sales$Units)
+min(sales$Units)
+max(sales$Units)
+sum(!is.na(sales$Units))
+length(sales$Units)
+```
+
+# Analysis Results
+
+## Outputs
+
+Execute the existing R analysis script to generate
+the statistical results.
+
+```{r analysis-results}
+source("sales_summary.R", echo = TRUE)
+```
+
+## Previously Verified Results
+
+| Statistical Measure | Result |
+|---|---:|
+| Total | 60 |
+| Average | 12 |
+| Minimum | 5 |
+| Maximum | 20 |
+| Count | 5 |
+| Length | 5 |
+
+## Interpretation
+
+The five products account for a total of 60 units,
+with an average of 12 units per product.
+
+Pens have the highest sales volume at 20 units,
+while staplers have the lowest sales volume
+at 5 units.
+
+The count and length are both five because
+there are five recorded values and no missing
+values in the Units variable.
+
+# Verification
+
+The following verification methods were used:
+
+- Primary calculations in Google Sheets.
+- Independent cross-check in RStudio.
+- Comparison of five directly comparable measures.
+
+The final manual spot-check remains pending.
+
+# Conclusion
+
+This project demonstrates fundamental data import,
+data inspection, descriptive statistics and
+reproducible documentation using R and R Markdown.
+
+# References
+
+- [R Project](https://www.r-project.org/)
+- [R Markdown](https://rmarkdown.rstudio.com/)
+- [tidyverse/dplyr](https://github.com/tidyverse/dplyr)
+
+# AI Disclosure
+
+- **Tool:** ChatGPT (GPT-5)
+- **Date:** December 20, 2026
+- **Purpose:** Documentation and formatting assistance.
+- **Prompts:** Seed, refinement and critique prompts.
+- **Revisions:** Improved heading organization,
+  code chunks, syntax highlighting and reproducibility.
+- **Verification:** Google Sheets and RStudio.
+- **Prompt History:** AI appendix.
